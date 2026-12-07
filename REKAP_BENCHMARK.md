@@ -68,7 +68,7 @@ Kesetaraan CPU vs GPU: `max_diff` = 0 pada seluruh baris konvolusi.
 | 720p | Bilinear | 8K | 476,3 | 148,1 | 38,3 | 60,2 | 7,77x | 38,05 dB |
 | 720p | Nearest | 8K | 73,7 | 36,9 | 9,5 | 30,7 | 2,41x | 31,75 dB |
 
-PSNR: bicubic 44,8–53,5 dB, bilinear 38,0–46,6 dB, nearest 30,7–38,9 dB.
+PSNR: bicubic 44,8-53,5 dB, bilinear 38,0-46,6 dB, nearest 30,7-38,9 dB.
 Urutan kualitas konsisten di seluruh 18 kombinasi: bicubic > bilinear > nearest.
 
 `max_diff` maksimum di seluruh baris upscaling: 4,7e-10, praktis nol.
@@ -87,7 +87,7 @@ pengulangan tambahan.
 
 **Keunggulan GPU bergantung pada ukuran data, bukan otomatis lebih cepat.** Pada 1080p,
 GPU total 15,7 ms melawan CPU1 4,9 ms (Sobel) sehingga GPU justru 3,2x lebih lambat.
-Penyebabnya biaya tetap transfer + peluncuran kernel sekitar 10–14 ms, sementara data
+Penyebabnya biaya tetap transfer + peluncuran kernel sekitar 10-14 ms, sementara data
 1080p grayscale hanya sekitar 2 MB. Titik impas ada di 4K, dan pada 8K GPU menang
 4,8x (Sharpen) sampai 7,8x (Bilinear 720p→8K).
 
@@ -95,8 +95,8 @@ Pada upscaling, GPU total hanya kalah pada target terkecil (nearest 720p→1080p
 0,41x, bilinear 720p→1080p 0,74x, nearest 1080p→4K 0,83x) karena kernelnya
 sangat singkat sementara biaya tetap transfer dan peluncuran kernel tetap ada.
 Sejak 4K ke atas, GPU total sudah menang untuk metode berbobot (bilinear
-1,60–2,45x, bicubic 3,11–3,40x), dan di 8K semua metode menang (nearest 2,41x
-sampai bilinear 7,77x). Kernel nearest 4K sendiri 6,2x lebih cepat dari CPU1 —
+1,60-2,45x, bicubic 3,11-3,40x), dan di 8K semua metode menang (nearest 2,41x
+sampai bilinear 7,77x). Kernel nearest 4K sendiri 6,2x lebih cepat dari CPU1;
 bedanya seluruhnya ditelan transfer.
 
 **Speedup kernel saja menyesatkan.** Sobel 8K: kernel 16,6 ms terlihat 4,44x lebih cepat,
@@ -125,7 +125,7 @@ dan adanya fase cepat (power state/boost). Obatnya berbeda, jadi keduanya dipisa
 |---|---|---|---|
 | Sharpen | 1080p / 4K / 8K | bersih | dipakai |
 | Gaussian | 1080p / 4K / 8K | bersih, 4K & 8K fase cepat | dipakai, jangan ulang |
-| Sobel | 1080p / 4K | bersih | dipakai; catatan: rerun 21:14 drift di 4K (1,49x) — 4K final tetap dari run ini |
+| Sobel | 1080p / 4K | bersih | dipakai; catatan: rerun 21:14 drift di 4K (1,49x), 4K final tetap dari run ini |
 | Sobel | 8K | DRIFT 1,56x (run lama) | **diulang 21:14, bersih (drift 1,11x)** |
 | Bicubic 1080p→4K | 4K | bersih (run lama) | **diulang 21:30, bersih (p10/median 0,67 = fase cepat)** |
 | Bicubic 1080p→8K | 8K | DRIFT 3,28x (run lama) | **diulang 21:30, bersih (p10/median 0,88 = fase cepat)** |
@@ -150,14 +150,14 @@ Yang berstatus "ulangi" memakai `min_s` sebagai pembanding: waktu tercepat yang 
 teramati pada run itu. Kalau angka absolutnya dipakai di laporan, ukur ulang dengan
 `.\bench` setelah laptop diistirahatkan. Kalau yang dipakai hanya speedup per-citra,
 datanya tetap selaras untuk gangguan yang menetap sepanjang satu citra, tetapi
-gangguan yang mengenai satu jendela pengukuran saja tetap bias — itulah sebabnya
+gangguan yang mengenai satu jendela pengukuran saja tetap bias; itulah sebabnya
 tetap ada klasifikasi DRIFT/GANGGUAN per run.
 
 Bukti gangguan adalah interferensi, bukan thermal murni: pada citra yang lambat,
-rasio CPU4/CPU1 naik dari sekitar 0,27 ke 0,45–0,51 dan GPU ikut melambat lalu pulih.
+rasio CPU4/CPU1 naik dari sekitar 0,27 ke 0,45-0,51 dan GPU ikut melambat lalu pulih.
 Throttling termal tidak menaikkan rasio antar-unit seperti itu.
 
-Bukti tambahan untuk Bicubic 1080p→8K yang lama: bukan hanya CPU yang lambat — kernel
+Bukti tambahan untuk Bicubic 1080p→8K yang lama: bukan hanya CPU yang lambat; kernel
 GPU terukur 384,5 ms di run lama versus 100,3 ms di rerun yang bersih (3,8x), dan CPU1
 11.305 ms versus 667 ms (17x). Perlambatan yang menimpa GPU dan CPU sekaligus
 menandakan tekanan daya atau memori sistem, bukan thermal CPU murni.

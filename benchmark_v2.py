@@ -30,13 +30,13 @@ import time
 import numpy as np
 from PIL import Image
 
-# ---- Konfigurasi Path DLL CUDA Toolkit lokal (sama dengan dashboard) ----
+# Konfigurasi path DLL CUDA Toolkit lokal (sama dengan dashboard)
 BASE = os.path.dirname(os.path.abspath(__file__))
 _cuda_path = os.path.join(BASE, "cuda_toolkit")
 if os.path.exists(_cuda_path):
     os.environ["CUDA_HOME"] = _cuda_path
-    # ponytail: Windows cari DLL lewat PATH; root saja tidak cukup, subfolder bin
-    # dan nvvm/bin wajib, kalau GPU tidak terdeteksi di laptop
+    # Windows mencari DLL lewat PATH; root saja tidak cukup, subfolder bin dan
+    # nvvm/bin wajib kalau GPU tidak terdeteksi di laptop.
     for _sub in ("bin", os.path.join("nvvm", "bin")):
         _p = os.path.join(_cuda_path, _sub)
         if os.path.isdir(_p):
@@ -384,7 +384,7 @@ def main():
                 elif ratio > 1.3 and p90 / med > 1.25:
                     print(f"  !! GANGGUAN: CPU1 melambat sporadis (p90/median = {p90/med:.2f}x, "
                           f"max {v.max():.0f} ms vs median {med:.0f} ms). Proses lain "
-                          f"(Chrome, antivirus) merebut CPU — tutup aplikasi latar, ulangi run ini.")
+                          f"(Chrome, antivirus) merebut CPU; tutup aplikasi latar, ulangi run ini.")
                 elif ratio > 1.3:
                     print(f"  ~~ CATATAN: median/min CPU1 = {ratio:.1f}x tapi penyimpangan "
                           f"ke ARAH CEPAT (p10/median = {p10/med:.2f}x), bukan spike. "

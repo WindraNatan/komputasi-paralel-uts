@@ -2,8 +2,8 @@ import os
 import sys
 import numpy as np
 
-# ponytail: jalankan pemanasan JIT di luar Streamlit, traceback penuh terlihat
-# tanpa harus melihatnya lewat sidebar yang terpotong.
+# Jalankan pemanasan JIT di luar Streamlit supaya traceback penuh terlihat,
+# bukan lewat sidebar yang terpotong.
 base_dir = os.path.dirname(os.path.abspath(__file__))
 cuda_path = os.path.join(base_dir, "cuda_toolkit")
 if os.path.exists(cuda_path):
@@ -235,9 +235,9 @@ d_out = cuda.device_array((32, 32), dtype=np.float32)
 sobel_gpu_kernel[(2, 2), (16, 16)](d_in, d_out, 32, 32)
 print("      sobel_gpu_kernel OK")
 
-# ponytail: bandingkan GPU vs CPU pada ketiga metode resize. Cara lama
-# (min/max) tidak bisa dikompilasi; jika logika pengganti if/elif benar,
-# selisih maksimum kedua kernel harus 0 untuk NEAREST dan BILINEAR.
+# Bandingkan GPU vs CPU pada ketiga metode resize. Cara lama (min/max) tidak
+# bisa dikompilasi; kalau logika pengganti if/elif benar, selisih maksimum
+# kedua kernel harus 0 untuk NEAREST dan BILINEAR.
 rng = np.random.default_rng(0)
 uji = np.ascontiguousarray(rng.random((17, 19), dtype=np.float32) * 255.0)
 d_uji = cuda.to_device(uji)

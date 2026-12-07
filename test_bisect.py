@@ -14,8 +14,8 @@ if os.path.exists(cuda_path):
 
 from numba import cuda
 
-# ponytail: pembagian dua. Kernel paling kecil dulu, tambah operasi satu per
-# satu sampai error muncul, supaya operasi penyebab teridentifikasi pasti.
+# Pembagian dua: kernel paling kecil dulu, tambah operasi satu per satu sampai
+# error muncul, supaya operasi penyebabnya pasti teridentifikasi.
 dummy = np.zeros((4, 4), dtype=np.float32)
 d_in = cuda.to_device(dummy)
 d_out = cuda.device_array((8, 8), dtype=np.float32)

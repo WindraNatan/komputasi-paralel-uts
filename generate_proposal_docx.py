@@ -77,9 +77,7 @@ def create_proposal_document(filename):
         r.font.bold = True
         return p
 
-    # ==========================================
     # HALAMAN COVER / JUDUL PIRAMIDA TERBALIK
-    # ==========================================
     p_header = doc.add_paragraph()
     p_header.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_header.paragraph_format.space_before = Pt(0)
@@ -155,9 +153,7 @@ def create_proposal_document(filename):
 
     doc.add_page_break()
 
-    # ==========================================
     # BAGIAN 1: IDENTITAS DAN BIDANG PENELITIAN
-    # ==========================================
     add_h1("A. JUDUL PENELITIAN")
     p_jdl = add_p(first_indent=Cm(0))
     p_jdl.paragraph_format.line_spacing = 1.15
@@ -178,9 +174,7 @@ def create_proposal_document(filename):
     p_bid.add_run("2. Sistem Terdistribusi dan Komputasi Paralel (Semester Genap / 3 SKS)\n")
     p_bid.add_run("3. Arsitektur dan Organisasi Sistem Komputer Lanjut (Semester Ganjil / 3 SKS)")
 
-    # ==========================================
     # BAGIAN 2: LATAR BELAKANG (5 UNSUR WAJIB)
-    # ==========================================
     add_h1("C. LATAR BELAKANG")
     
     p_lb1 = add_p()
@@ -269,9 +263,7 @@ def create_proposal_document(filename):
     r = p_lb5.add_run("Lanczos"); r.font.italic = True
     p_lb5.add_run(" sebagai referensi. Selain itu, seluruh modul komputasi akan diintegrasikan ke dalam sebuah aplikasi dasbor pengujian visual interaktif berbasis web, yang memungkinkan akademisi dan praktisi mereplikasi, memvalidasi, serta menganalisis performa filter konvolusi citra secara langsung.")
 
-    # ==========================================
     # BAGIAN 3: RUMUSAN MASALAH
-    # ==========================================
     add_h1("D. RUMUSAN MASALAH")
     p_rm = add_p(first_indent=Cm(0))
     p_rm.add_run("Berdasarkan latar belakang masalah yang telah diuraikan, rumusan masalah dalam penelitian ini dirumuskan sebagai berikut:")
@@ -320,9 +312,7 @@ def create_proposal_document(filename):
     r = p_rm4.add_run("Lanczos"); r.font.italic = True
     p_rm4.add_run(" yang diukur menggunakan MSE dan PSNR pada setiap konfigurasi pemroses?")
 
-    # ==========================================
     # BAGIAN 4: BATASAN MASALAH
-    # ==========================================
     add_h1("E. BATASAN MASALAH")
     p_bm = add_p(first_indent=Cm(0))
     p_bm.add_run("Agar penelitian ini terarah dan fokus pada substansi yang diuji, batasan masalah ditetapkan sebagai berikut:")
@@ -394,9 +384,7 @@ def create_proposal_document(filename):
     p_bm6 = add_p(first_indent=Cm(0.5))
     p_bm6.add_run("7. Aplikasi pengujian visual dibangun sebagai dasbor interaktif berbasis web menggunakan pustaka Streamlit yang berjalan secara lokal pada sistem komputer pengujian.")
 
-    # ==========================================
     # BAGIAN 5: TUJUAN PENELITIAN
-    # ==========================================
     add_h1("F. TUJUAN PENELITIAN")
     p_tj = add_p(first_indent=Cm(0))
     p_tj.add_run("Tujuan yang ingin dicapai melalui pelaksanaan penelitian Tugas Akhir ini adalah:")
@@ -438,9 +426,7 @@ def create_proposal_document(filename):
     p_tj4 = add_p(first_indent=Cm(0.5))
     p_tj4.add_run("5. Mengembangkan aplikasi dasbor pengujian visual interaktif untuk mendemonstrasikan perbandingan performa, analisis grafis, dan visualisasi hasil operasi secara langsung.")
 
-    # ==========================================
     # BAGIAN 6: MANFAAT PENELITIAN
-    # ==========================================
     add_h1("G. MANFAAT PENELITIAN")
     p_mf = add_p(first_indent=Cm(0))
     p_mf.add_run("Hasil penelitian ini diharapkan dapat memberikan manfaat teoretis dan praktis sebagai berikut:")
@@ -458,9 +444,7 @@ def create_proposal_document(filename):
     p_mf3 = add_p(first_indent=Cm(0.5))
     p_mf3.add_run("3. Bagi Industri dan Praktisi Sistem Cerdas: Memberikan panduan praktis dan rekomendasi pemilihan arsitektur perangkat keras dalam merancang sistem pemrosesan citra resolusi tinggi secara efisien dan tepat guna.")
 
-    # ==========================================
     # BAGIAN 7: DESKRIPSI PENELITIAN
-    # ==========================================
     add_h1("H. DESKRIPSI PENELITIAN")
     
     p_dp1 = add_p()
@@ -772,9 +756,7 @@ def create_proposal_document(filename):
     r = p_arch.add_run("grid"); r.font.italic = True
     p_arch.add_run(" ditentukan oleh dimensi keluaran.")
 
-    # ==========================================
     # BAGIAN 8: METODE PENELITIAN
-    # ==========================================
     add_h1("I. METODE PENELITIAN")
     
     p_mp1 = add_p()
@@ -835,9 +817,7 @@ def create_proposal_document(filename):
     r_box.font.size = Pt(10)
     r_box.font.bold = True
 
-    # ==========================================
     # BAGIAN 9: JADWAL PELAKSANAAN PENELITIAN
-    # ==========================================
     add_h1("J. JADWAL PELAKSANAAN PENELITIAN")
     p_jd = add_p(first_indent=Cm(0))
     p_jd.add_run("Rencana tahapan pelaksanaan penelitian Tugas Akhir dirancang selama kurun waktu 5 bulan dengan rincian jadwal sebagai berikut:")
@@ -877,9 +857,7 @@ def create_proposal_document(filename):
                 run.font.name = 'Times New Roman'
                 run.font.size = Pt(10)
 
-    # ==========================================
     # BAGIAN 10: DAFTAR PUSTAKA (APA 7th MENDELEY)
-    # ==========================================
     add_h1("K. DAFTAR PUSTAKA")
     p_dp_intro = add_p(first_indent=Cm(0))
     p_dp_intro.paragraph_format.space_after = Pt(8)
@@ -929,9 +907,7 @@ def create_proposal_document(filename):
         r3.font.name = 'Times New Roman'
         r3.font.size = Pt(11)
 
-    # ==========================================
     # BAGIAN 11: LAMPIRAN KELENGKAPAN ADMINISTRASI
-    # ==========================================
     doc.add_page_break()
     add_h1("L. LAMPIRAN KELENGKAPAN ADMINISTRASI PROPOSAL")
     

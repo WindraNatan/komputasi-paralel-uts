@@ -1,4 +1,4 @@
-# ===== Data besar / dataset mentah (bukan kode) =====
+# Data besar / dataset mentah (bukan kode)
 # Dataset DIV2K valid high-res (449 MB): unduh dari sumber resmi
 # https://data.vision.ee.ethz.ch/cvl/DIV2K/
 DIV2K_valid_HR/
@@ -8,12 +8,12 @@ DIV2K_valid_HR.zip
 # Run: python prepare_dataset_uji.py  (butuh DIV2K_valid_HR/)
 dataset_uji/
 
-# Runtime NVIDIA CUDA (DLL) — tidak dibundel
+# Runtime NVIDIA CUDA (DLL), tidak dibundel
 # Instal CUDA Toolkit dari https://developer.nvidia.com/cuda-downloads
 # atau salin folder cuda_toolkit/ dari mesin pengembang
 cuda_toolkit/
 
-# ===== Barang sementara / lingkungan =====
+# Barang sementara / lingkungan
 __pycache__/
 *.pyc
 *.pyo
@@ -30,8 +30,7 @@ Thumbs.db
 *.npy
 *.npz
 
-# ===== Berkas internal, bukan materi publik =====
-GEMINI.md
-CATATAN_DAN_TRANSKRIP_PEMBICARAAN.md
+# Berkas internal, bukan materi publik
+CATATAN_DAN_TRANSRIP_PEMBICARAAN.md
 RINGKASAN_DISKUSI_DAN_NOTULENSI_TEKNIS.md
 REVISI_H4_ANALISIS_TABEL1.md

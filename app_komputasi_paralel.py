@@ -12,7 +12,7 @@ base_dir = os.path.dirname(os.path.abspath(__file__))
 cuda_path = os.path.join(base_dir, "cuda_toolkit")
 if os.path.exists(cuda_path):
     os.environ["CUDA_HOME"] = cuda_path
-    # ponytail: Windows cari DLL lewat PATH; root saja tidak cukup, subfolder bin dan nvvm/bin wajib
+    # Windows mencari DLL lewat PATH; root saja tidak cukup, subfolder bin dan nvvm/bin wajib.
     for sub in ("bin", os.path.join("nvvm", "bin")):
         p = os.path.join(cuda_path, sub)
         if os.path.isdir(p):
@@ -55,7 +55,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Tema visual: gradient-border (ui-layouts) — slate/indigo, radius 16px
+# Tema visual: gradient-border (ui-layouts), slate/indigo, radius 16px
 st.markdown('''
 <style>
   .stApp { background: linear-gradient(45deg, #080b11, #1e293b 50%, #172033); }

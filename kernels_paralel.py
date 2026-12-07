@@ -29,7 +29,7 @@ def metode_from_name(name):
             "bicubic": METODE_BICUBIC}[name]
 
 
-# ----------------------------- kernel CPU ---------------------------------
+# Kernel CPU
 @njit(parallel=True, fastmath=True)
 def conv_cpu_parallel(img, k):
     h, w = img.shape
@@ -68,7 +68,7 @@ def sobel_cpu_parallel(img):
 def resize_cpu_parallel(src, out_h, out_w, method):
     in_h, in_w = src.shape
     out = np.zeros((out_h, out_w), dtype=np.float32)
-    # ponytail: skala per-sumbu, bukan area ratio; tepat untuk resize seragam
+    # Skala per sumbu, bukan rasio area; tepat untuk resize seragam.
     sy = in_h / out_h
     sx = in_w / out_w
 
@@ -127,10 +127,10 @@ def resize_cpu_parallel(src, out_h, out_w, method):
     return out
 
 
-# ----------------------------- kernel GPU ---------------------------------
-# ponytail: jangan pakai min(a,b)/max(a,b) multi-argumen di sini — bug numba
-# 0.67 + Python 3.14 saat diturunkan jadi device function CUDA (lihat
-# test_bisect.py). Pakai if/elif clamp manual.
+# Kernel GPU
+# Jangan pakai min(a,b)/max(a,b) multi-argumen di sini; bug numba 0.67 +
+# Python 3.14 saat diturunkan jadi device function CUDA (lihat test_bisect.py).
+# Pakai if/elif clamp manual.
 @cuda.jit
 def sobel_gpu_kernel(d_img, d_out, h, w):
     r, c = cuda.grid(2)
